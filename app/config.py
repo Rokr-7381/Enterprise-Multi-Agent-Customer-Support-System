@@ -1,12 +1,13 @@
+from app import tls  # noqa: F401  (must run before any SSL context or HTTP client is created)
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
-    aws_access_key_id: str = ''
-    aws_secret_access_key: str = ''
-    aws_session_token: str = ''
-    aws_region: str = 'us-east-1' 
-    bedrock_chat_model: str = 'amazon.nova-lite-v1:0'
-    bedrock_embed_model: str = 'amazon.titan-embed-text-v1:0'
+    azure_openai_api_key: str = ''
+    azure_openai_endpoint: str = ''
+    azure_openai_api_version: str = '2024-10-21'
+    azure_openai_chat_deployment: str = 'gpt-5-mini'
+    azure_openai_embed_deployment: str = 'text-embedding-3-small'
     pinecone_api_key:str = ''
     pinecone_index: str = "enterprise-multi-agent"
     pinecone_cloud: str= 'aws' 

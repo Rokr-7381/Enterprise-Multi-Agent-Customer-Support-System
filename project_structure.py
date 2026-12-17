@@ -21,7 +21,7 @@ FILES = [
     "app/agents/workflow.py",
     "app/config.py",
     "app/db.py",
-    "app/services/aws_client.py",
+    "app/services/azure_client.py",
     "app/services/facts.py",
     "app/services/guardrails.py",
     "app/services/llm.py",
