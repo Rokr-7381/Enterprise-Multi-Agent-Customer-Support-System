@@ -9,9 +9,11 @@ def chat_model():
         raise ValueError("Set AZURE_OPENAI_API_KEY and AZURE_OPENAI_ENDPOINT in .env")
     return AzureChatOpenAI(
         azure_deployment=settings.azure_openai_chat_deployment,
+        model=settings.azure_openai_chat_deployment,
         azure_endpoint=settings.azure_openai_endpoint,
         api_key=settings.azure_openai_api_key,
         api_version=settings.azure_openai_api_version,
+        disabled_params={"max_tokens": None},
     )
 
 def respond(system, question):
